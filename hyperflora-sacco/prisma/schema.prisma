@@ -1,0 +1,173 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  resource   String
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Member {
+  id               String            @id @default(cuid())
+  memberNo         String            @unique
+  fullName         String
+  email            String            @unique
+  phone            String
+  idNumber         String            @unique
+  employer         Employer
+  passwordHash     String
+  role             Role              @default(MEMBER)
+  shareCapital     Float             @default(0)
+  memberDeposit    Float             @default(0)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  loanApplications LoanApplication[]
+}
+
+enum Employer {
+  KARIKI_LTD
+  CARZAN_LTD
+  THE_FLOWER_SOURCE
+  MUTIMAYU_LTD
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+  STAFF
+}
+
+model LoanApplication {
+  id          String     @id @default(cuid())
+  memberId    String
+  member      Member     @relation(fields: [memberId], references: [id])
+  loanType    LoanType
+  amount      Float
+  purpose     String     @db.Text
+  period      Int // in months
+  status      AppStatus  @default(PENDING)
+  submittedAt DateTime   @default(now())
+  reviewedAt  DateTime?
+  reviewNotes String?    @db.Text
+
+  @@index([memberId])
+  @@index([status])
+  @@index([submittedAt])
+}
+
+enum LoanType {
+  NORMAL
+  SHORT_TERM
+  INSTANT
+  EMERGENCY
+  PRODUCT
+  LONG_TERM
+}
+
+enum AppStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  DISBURSED
+}
+
+model LoanProduct {
+  id           String   @id @default(cuid())
+  type         LoanType @unique
+  maxAmount    Float
+  maxMonths    Int
+  monthlyRate  Float // as decimal (e.g., 0.01 for 1%)
+  issuance     String
+  description  String   @db.Text
+  requirements String   @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model NewsPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String   @db.Text
+  content     String   @db.LongText
+  category    String
+  isPinned    Boolean  @default(false)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([publishedAt])
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  memberId  String?
+  name      String
+  farm      String
+  rating    Int      @default(5)
+  content   String   @db.Text
+  isApproved Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isApproved])
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String   @db.Text
+  answer    String   @db.Text
+  order     Int      @default(0)
+  category  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String   @db.Text
+  ipAddress String?
+  responded Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model MembershipInquiry {
+  id             String   @id @default(cuid())
+  fullName       String
+  idNumber       String
+  phone          String
+  email          String
+  employer       Employer
+  depositAmount  Float
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([status])
+}

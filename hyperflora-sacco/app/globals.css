@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --forest: #1A3C2E;
+  --forest-light: #2D6A4F;
+  --forest-dark: #0D1F18;
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #9A7A2E;
+  --bloom: #7B2D8B;
+  --bloom-light: #9B4DB3;
+  --bloom-dark: #531D5E;
+  --leaf: #52B788;
+  --leaf-light: #74C69D;
+  --leaf-dark: #2D6A4F;
+  --cream: #F8F5EE;
+  --cream-light: #FDFCF9;
+  --cream-dark: #EDE8DC;
+  --ink: #0D1F18;
+  --muted: #6B7280;
+  --danger: #DC2626;
+  --success: #16A34A;
+
+  --radius: 0.5rem;
+}
+
+@theme {
+  /* Colors */
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-forest-dark: var(--forest-dark);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-bloom: var(--bloom);
+  --color-bloom-light: var(--bloom-light);
+  --color-bloom-dark: var(--bloom-dark);
+  --color-leaf: var(--leaf);
+  --color-leaf-light: var(--leaf-light);
+  --color-leaf-dark: var(--leaf-dark);
+  --color-cream: var(--cream);
+  --color-cream-light: var(--cream-light);
+  --color-cream-dark: var(--cream-dark);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  /* Fonts */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-sub: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--cream-light);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3,
+h4,
+h5 {
+  font-family: var(--font-sub);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--bloom);
+  outline-offset: 2px;
+}
