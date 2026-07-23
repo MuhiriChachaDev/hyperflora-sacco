@@ -1,0 +1,165 @@
+================================================================================
+                    FOLDER STRUCTURE - WHAT TO UPLOAD
+================================================================================
+
+YOUR COMPUTER                           CPANEL SERVER
+(Project Folder)                        (public_html/hyperflora-sacco/)
+
+hyperflora-sacco/                       hyperflora-sacco/
+│                                       │
+├── app/                    ✅ UPLOAD → ├── app/
+│   ├── (public)/                       │   ├── (public)/
+│   ├── api/                            │   ├── api/
+│   ├── globals.css                     │   ├── globals.css
+│   ├── layout.tsx                      │   ├── layout.tsx
+│   └── favicon.ico                     │   └── favicon.ico
+│                                       │
+├── components/             ✅ UPLOAD → ├── components/
+│   ├── layout/                         │   ├── layout/
+│   ├── sections/                       │   ├── sections/
+│   └── ui/                             │   └── ui/
+│                                       │
+├── lib/                    ✅ UPLOAD → ├── lib/
+│   ├── db.ts                           │   ├── db.ts
+│   ├── security.ts                     │   ├── security.ts
+│   ├── utils.ts                        │   ├── utils.ts
+│   └── validators.ts                   │   └── validators.ts
+│                                       │
+├── public/                 ✅ UPLOAD → ├── public/
+│   ├── images/                         │   ├── images/
+│   ├── logo.png                        │   ├── logo.png
+│   └── logo-white.png                  │   └── logo-white.png
+│                                       │
+├── prisma/                 ✅ UPLOAD → ├── prisma/
+│   ├── schema.prisma                   │   ├── schema.prisma
+│   └── seed.ts                         │   └── seed.ts
+│                                       │
+├── .env.local              ✅ UPLOAD → ├── .env.local
+├── .htaccess              ✅ UPLOAD → (goes to public_html/ root)
+├── components.json         ✅ UPLOAD → ├── components.json
+├── eslint.config.mjs       ✅ UPLOAD → ├── eslint.config.mjs
+├── middleware.ts           ✅ UPLOAD → ├── middleware.ts
+├── next.config.js          ✅ UPLOAD → ├── next.config.js
+├── next-env.d.ts           ✅ UPLOAD → ├── next-env.d.ts
+├── package.json            ✅ UPLOAD → ├── package.json
+├── package-lock.json       ✅ UPLOAD → ├── package-lock.json
+├── postcss.config.mjs      ✅ UPLOAD → ├── postcss.config.mjs
+├── server.js               ✅ UPLOAD → ├── server.js
+├── tailwind.config.ts      ✅ UPLOAD → ├── tailwind.config.ts
+├── tsconfig.json           ✅ UPLOAD → ├── tsconfig.json
+├── README.md               ✅ UPLOAD → ├── README.md
+│                                       │
+├── node_modules/           ❌ SKIP   → (Install on server)
+├── .next/                  ❌ SKIP   → (Build on server)
+├── .git/                   ❌ SKIP   → (Not needed)
+└── .vscode/                ❌ SKIP   → (Not needed)
+
+
+================================================================================
+                        SPECIAL FILE LOCATIONS
+================================================================================
+
+FILE                    UPLOAD TO
+--------------------------------------------------------------------------------
+.htaccess         →     public_html/  (ROOT, not in hyperflora-sacco/)
+All other files   →     public_html/hyperflora-sacco/
+
+
+================================================================================
+                    STEP-BY-STEP FOLDER CREATION
+================================================================================
+
+1. Login to cPanel
+2. Go to File Manager
+3. Navigate to: public_html/
+4. Click "New Folder" → Name it: hyperflora-sacco
+5. Enter the folder
+6. Start uploading files (see checklist above)
+
+
+================================================================================
+                        FILE SIZE BREAKDOWN
+================================================================================
+
+Folder              Size            Upload Time (Fast Internet)
+--------------------------------------------------------------------------------
+app/                ~2 MB           30 seconds
+components/         ~200 KB         5 seconds
+lib/                ~50 KB          2 seconds
+public/             ~500 KB         10 seconds
+prisma/             ~20 KB          1 second
+Config files        ~100 KB         2 seconds
+--------------------------------------------------------------------------------
+TOTAL (approx)      ~3 MB           1-2 minutes
+
+
+NODE_MODULES (DON'T UPLOAD):
+node_modules/       ~500 MB         15-30 minutes (DON'T DO THIS!)
+                                    Will install via npm on server
+
+
+================================================================================
+                    WHAT HAPPENS AFTER UPLOAD
+================================================================================
+
+STEP 1: You upload files
+    ↓
+STEP 2: cPanel receives files
+    ↓
+STEP 3: You run "npm install" in Node.js App
+    ↓
+STEP 4: Server downloads and installs node_modules (~500 MB)
+    ↓
+STEP 5: You run "npm run build"
+    ↓
+STEP 6: Server generates .next/ folder
+    ↓
+STEP 7: Application starts
+    ↓
+STEP 8: Website is LIVE! 🎉
+
+
+================================================================================
+                    UPLOAD METHODS COMPARISON
+================================================================================
+
+METHOD          SPEED       DIFFICULTY      RECOMMENDED FOR
+--------------------------------------------------------------------------------
+ZIP Upload      ⭐⭐⭐⭐⭐    Easy            Everyone (BEST!)
+FTP/SFTP        ⭐⭐⭐⭐      Medium          Tech-savvy users
+File Manager    ⭐⭐⭐        Easy            Small uploads only
+
+
+================================================================================
+                        FINAL CHECKLIST
+================================================================================
+
+Before declaring upload complete, verify:
+
+□ Folder structure matches diagram above
+□ All 6 folders uploaded (app, components, lib, public, prisma, .kiro)
+□ All ~15 root files uploaded
+□ .env.local has PRODUCTION database credentials
+□ .htaccess is in public_html/ (NOT in hyperflora-sacco/)
+□ server.js exists
+□ package.json and package-lock.json uploaded
+□ NO node_modules/ folder uploaded
+□ NO .next/ folder uploaded
+□ NO .git/ folder uploaded
+
+
+================================================================================
+                    READY TO PROCEED?
+================================================================================
+
+✅ Files uploaded correctly? 
+   → Continue to QUICK_START.md Step 5 (Setup Node.js App)
+
+❌ Upload issues?
+   → Refer to UPLOAD_CHECKLIST.md for troubleshooting
+
+📖 Need more help?
+   → Read DEPLOYMENT_GUIDE.md for detailed instructions
+
+
+================================================================================

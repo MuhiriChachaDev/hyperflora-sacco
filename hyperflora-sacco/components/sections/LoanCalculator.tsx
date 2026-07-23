@@ -19,8 +19,36 @@ export function LoanCalculator() {
   const [selectedLoanType, setSelectedLoanType] = useState(loanTypes[0])
   const [amount, setAmount] = useState(100000)
   const [months, setMonths] = useState(12)
+  const [amountError, setAmountError] = useState('')
+  const [monthsError, setMonthsError] = useState('')
 
-  const calculation = calculateLoanPayment(amount, selectedLoanType.rate, months)
+  // Validate amount whenever it changes
+  const validateAmount = (value: number) => {
+    if (value < 10000) {
+      setAmountError('Minimum loan amount is Ksh 10,000')
+    } else if (value > selectedLoanType.maxAmount) {
+      setAmountError(`Maximum loan amount for ${selectedLoanType.label} is ${formatCurrency(selectedLoanType.maxAmount)}`)
+    } else {
+      setAmountError('')
+    }
+  }
+
+  // Validate months whenever it changes
+  const validateMonths = (value: number) => {
+    if (value < 1) {
+      setMonthsError('Minimum repayment period is 1 month')
+    } else if (value > selectedLoanType.maxMonths) {
+      setMonthsError(`Maximum repayment period for ${selectedLoanType.label} is ${selectedLoanType.maxMonths} months`)
+    } else {
+      setMonthsError('')
+    }
+  }
+
+  // Ensure valid values for calculation (fallback to minimums if invalid)
+  const safeAmount = amount >= 10000 ? amount : 10000
+  const safeMonths = months >= 1 ? months : 1
+  
+  const calculation = calculateLoanPayment(safeAmount, selectedLoanType.rate, safeMonths)
 
   return (
     <section className="py-16 bg-forest">
@@ -51,7 +79,10 @@ export function LoanCalculator() {
                   onChange={(e) => {
                     const loanType = loanTypes.find((lt) => lt.value === e.target.value)!
                     setSelectedLoanType(loanType)
-                    // Reset amount and months if they exceed the new limits
+                    // Validate with new loan type limits
+                    validateAmount(amount)
+                    validateMonths(months)
+                    // Adjust slider if out of range
                     if (amount > loanType.maxAmount) setAmount(loanType.maxAmount)
                     if (months > loanType.maxMonths) setMonths(loanType.maxMonths)
                   }}
@@ -66,38 +97,124 @@ export function LoanCalculator() {
               </div>
 
               <div>
-                <Label htmlFor="amount" className="text-forest">
-                  Loan Amount: {formatCurrency(amount)}
-                </Label>
+                <div className="flex items-center justify-between mb-2">
+                  <Label htmlFor="amount" className="text-forest">
+                    Loan Amount
+                  </Label>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted">Ksh</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1000"
+                      value={amount}
+                      onChange={(e) => {
+                        const value = Number(e.target.value)
+                        // Allow typing even if 0 or empty, but validate
+                        setAmount(value || 0)
+                        validateAmount(value || 0)
+                      }}
+                      onBlur={(e) => {
+                        const value = Number(e.target.value)
+                        // On blur, if invalid, set to minimum
+                        if (value < 10000) {
+                          setAmount(10000)
+                          validateAmount(10000)
+                        } else {
+                          validateAmount(value)
+                        }
+                      }}
+                      className={`w-32 px-3 py-1.5 text-sm font-semibold text-forest border rounded-md focus:ring-2 focus:ring-bloom transition-all ${
+                        amountError 
+                          ? 'border-red-400 focus:border-red-400 bg-red-50' 
+                          : 'border-forest/20 focus:border-bloom'
+                      }`}
+                      placeholder="10,000"
+                    />
+                  </div>
+                </div>
+                {amountError && (
+                  <div className="mb-2 text-xs text-red-600 font-medium flex items-center gap-1">
+                    <span>⚠️</span>
+                    <span>{amountError}</span>
+                  </div>
+                )}
                 <input
                   type="range"
                   id="amount"
                   min="10000"
                   max={selectedLoanType.maxAmount}
                   step="10000"
-                  value={amount}
-                  onChange={(e) => setAmount(Number(e.target.value))}
-                  className="mt-2 w-full h-2 bg-cream rounded-lg appearance-none cursor-pointer accent-gold"
+                  value={Math.min(Math.max(amount, 10000), selectedLoanType.maxAmount)}
+                  onChange={(e) => {
+                    const value = Number(e.target.value)
+                    setAmount(value)
+                    validateAmount(value)
+                  }}
+                  className="mt-2 w-full h-2 bg-cream rounded-lg appearance-none cursor-pointer accent-bloom"
                 />
                 <div className="flex justify-between text-xs text-muted mt-1">
-                  <span>10K</span>
+                  <span>Ksh 10K</span>
                   <span>{formatCurrency(selectedLoanType.maxAmount)}</span>
                 </div>
               </div>
 
               <div>
-                <Label htmlFor="months" className="text-forest">
-                  Repayment Period: {months} month{months !== 1 ? 's' : ''}
-                </Label>
+                <div className="flex items-center justify-between mb-2">
+                  <Label htmlFor="months" className="text-forest">
+                    Repayment Period
+                  </Label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={months}
+                      onChange={(e) => {
+                        const value = Number(e.target.value)
+                        // Allow typing even if 0 or empty, but validate
+                        setMonths(value || 0)
+                        validateMonths(value || 0)
+                      }}
+                      onBlur={(e) => {
+                        const value = Number(e.target.value)
+                        // On blur, if invalid, set to minimum
+                        if (value < 1) {
+                          setMonths(1)
+                          validateMonths(1)
+                        } else {
+                          validateMonths(value)
+                        }
+                      }}
+                      className={`w-20 px-3 py-1.5 text-sm font-semibold text-forest border rounded-md focus:ring-2 focus:ring-bloom transition-all ${
+                        monthsError 
+                          ? 'border-red-400 focus:border-red-400 bg-red-50' 
+                          : 'border-forest/20 focus:border-bloom'
+                      }`}
+                      placeholder="12"
+                    />
+                    <span className="text-xs text-muted">month{months !== 1 ? 's' : ''}</span>
+                  </div>
+                </div>
+                {monthsError && (
+                  <div className="mb-2 text-xs text-red-600 font-medium flex items-center gap-1">
+                    <span>⚠️</span>
+                    <span>{monthsError}</span>
+                  </div>
+                )}
                 <input
                   type="range"
                   id="months"
                   min="1"
                   max={selectedLoanType.maxMonths}
                   step="1"
-                  value={months}
-                  onChange={(e) => setMonths(Number(e.target.value))}
-                  className="mt-2 w-full h-2 bg-cream rounded-lg appearance-none cursor-pointer accent-gold"
+                  value={Math.min(Math.max(months, 1), selectedLoanType.maxMonths)}
+                  onChange={(e) => {
+                    const value = Number(e.target.value)
+                    setMonths(value)
+                    validateMonths(value)
+                  }}
+                  className="mt-2 w-full h-2 bg-cream rounded-lg appearance-none cursor-pointer accent-bloom"
                 />
                 <div className="flex justify-between text-xs text-muted mt-1">
                   <span>1 month</span>
@@ -113,7 +230,7 @@ export function LoanCalculator() {
               </h3>
               <div className="space-y-4">
                 <motion.div
-                  key={calculation.monthlyPayment}
+                  key={`monthly-${calculation.monthlyPayment}-${amount}-${months}`}
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   className="bg-white/10 rounded-md p-4"
@@ -125,7 +242,7 @@ export function LoanCalculator() {
                 </motion.div>
 
                 <motion.div
-                  key={calculation.totalInterest}
+                  key={`interest-${calculation.totalInterest}-${amount}-${months}`}
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.05 }}
@@ -138,7 +255,7 @@ export function LoanCalculator() {
                 </motion.div>
 
                 <motion.div
-                  key={calculation.totalRepayable}
+                  key={`repayable-${calculation.totalRepayable}-${amount}-${months}`}
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.1 }}

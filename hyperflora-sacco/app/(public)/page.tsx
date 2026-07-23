@@ -34,6 +34,30 @@ export default function HomePage() {
   )
 }
 
+// Typing Animation Component
+function TypingText({ text, delay = 0 }: { text: string; delay?: number }) {
+  const [displayedText, setDisplayedText] = useState('')
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    // Wait for initial delay before starting
+    const startTimeout = setTimeout(() => {
+      if (currentIndex < text.length) {
+        const typingTimeout = setTimeout(() => {
+          setDisplayedText((prev) => prev + text[currentIndex])
+          setCurrentIndex((prev) => prev + 1)
+        }, 16) // Speed of typing (16ms per character - 5x faster!)
+
+        return () => clearTimeout(typingTimeout)
+      }
+    }, delay)
+
+    return () => clearTimeout(startTimeout)
+  }, [currentIndex, text, delay])
+
+  return <>{displayedText}</>
+}
+
 function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-forest overflow-hidden">
@@ -75,16 +99,28 @@ function HeroSection() {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-tight">
-            Rooted in the Fields.
+            <TypingText text="Rooted in the Fields." delay={100} />
             <br />
-            <span className="text-bloom">Growing Your Future.</span>
+            <span className="text-bloom">
+              <TypingText text="Growing Your Future." delay={100} />
+            </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-cream-light max-w-3xl mx-auto mb-8 leading-relaxed">
+          <motion.p 
+            className="text-lg md:text-xl text-cream-light max-w-3xl mx-auto mb-8 leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
+          >
             Hyperflora unites workers from Kenya's flower farms — Kariki Ltd, Carzan Ltd, The Flower Source, and Mutimayu Ltd — offering trusted financial services, savings and loans tailored for you.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+          >
             <Button variant="gold" size="lg" asChild>
               <Link href="/membership">
                 Become a Member <ArrowRight className="ml-2 h-5 w-5" />
@@ -95,12 +131,17 @@ function HeroSection() {
                 Explore Our Services
               </Link>
             </Button>
-          </div>
+          </motion.div>
 
-          <div className="mt-12 inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur rounded-full text-sm text-cream-light">
+          <motion.div 
+            className="mt-12 inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur rounded-full text-sm text-cream-light"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.4 }}
+          >
             <Shield className="h-4 w-4 text-bloom mr-2" />
             SASRA Regulated: {process.env.NEXT_PUBLIC_SASRA_REG || 'CS/NO 12760'}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -258,18 +299,18 @@ function ServicesPreview() {
 function NewsSection() {
   const news = [
     {
-      title: 'Annual General Meeting 2025 - Notice to All Members',
+      title: 'Annual General Meeting 2026 - Notice to All Members',
       category: 'Announcements',
-      excerpt: 'The Hyperflora SACCO Annual General Meeting will be held on Saturday, July 15, 2025.',
-      date: '2025-06-01',
-      slug: 'agm-2025-notice',
+      excerpt: 'The Hyperflora SACCO Annual General Meeting will be held on Saturday, July 19, 2026.',
+      date: '2026-06-15',
+      slug: 'agm-2026-notice',
     },
     {
-      title: 'Dividend Updates & Member Benefits for 2024',
+      title: 'Dividend Updates & Member Benefits for 2025',
       category: 'Financial',
-      excerpt: 'We are pleased to announce competitive dividend rates for our members based on 2024 performance.',
-      date: '2025-05-15',
-      slug: 'dividend-updates-2024',
+      excerpt: 'We are pleased to announce competitive dividend rates for our members based on 2025 performance.',
+      date: '2026-05-20',
+      slug: 'dividend-updates-2025',
     },
   ]
 

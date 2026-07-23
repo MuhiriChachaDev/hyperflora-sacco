@@ -144,17 +144,17 @@ model FAQ {
 }
 
 model ContactSubmission {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  phone     String?
-  subject   String
-  message   String   @db.Text
-  ipAddress String?
-  responded Boolean  @default(false)
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  phone      String?
+  subject    String
+  message    String
+  ipAddress  String?
+  responded  Boolean  @default(false)
+  createdAt  DateTime @default(now())
 
-  @@index([createdAt])
+  @@map("contactsubmission")
 }
 
 model MembershipInquiry {

@@ -20,8 +20,8 @@ const navLinks = [
   { 
     label: 'Our Services',
     dropdown: [
-      { href: '/services#savings', label: 'Savings' },
-      { href: '/services#loans', label: 'Loans Product' },
+      { href: '/savings', label: 'Savings' },
+      { href: '/loans', label: 'Loans Product' },
     ]
   },
   { href: '/faqs', label: 'FAQs' },
@@ -60,7 +60,7 @@ export function Navbar() {
               alt="Hyperflora SACCO"
               width={180}
               height={60}
-              className="h-12 w-auto"
+              className="h-12 w-auto rounded-md"
               priority
             />
           </Link>
@@ -106,7 +106,9 @@ export function Navbar() {
           {/* Desktop CTA Buttons */}
           <div className="hidden lg:flex items-center space-x-3">
             <Button variant="outline" size="sm" asChild>
-              <Link href="/dashboard">Member Login</Link>
+              <a href="https://memberportal.hyperflorasacco.com:7000/" target="_blank" rel="noopener noreferrer">
+                Member Login
+              </a>
             </Button>
             <Button variant="gold" size="sm" asChild>
               <Link href="/membership">Join Us</Link>
@@ -164,7 +166,9 @@ export function Navbar() {
             ))}
             <div className="pt-4 space-y-2">
               <Button variant="outline" className="w-full" asChild>
-                <Link href="/dashboard">Member Login</Link>
+                <a href="https://memberportal.hyperflorasacco.com:7000/" target="_blank" rel="noopener noreferrer">
+                  Member Login
+                </a>
               </Button>
               <Button variant="gold" className="w-full" asChild>
                 <Link href="/membership">Join Us</Link>

@@ -16,7 +16,7 @@ export function Footer() {
               alt="Hyperflora SACCO"
               width={180}
               height={60}
-              className="h-12 w-auto brightness-0 invert"
+              className="h-12 w-auto rounded-lg"
             />
             <p className="text-cream-light text-sm leading-relaxed">
               Rooted in the Fields. Growing Your Future.

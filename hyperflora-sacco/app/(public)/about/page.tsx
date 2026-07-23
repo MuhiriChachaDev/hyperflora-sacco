@@ -138,12 +138,12 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
-            <StatsCard number="10000" suffix="+" label="Members" delay={0} />
-            <StatsCard number="228" suffix="m+" label="Member Deposits" delay={0.1} />
-            <StatsCard number="275" suffix="m+" label="Assets" delay={0.2} />
-            <StatsCard number="100" suffix="%" label="Loan Recovery Rate" delay={0.3} />
-            <StatsCard number="95" suffix="%" label="Member Retention Rate" delay={0.4} />
-            <StatsCard number="10" suffix="+" label="Years of Service" delay={0.5} />
+            <StatsCard key="members" number="10000" suffix="+" label="Members" delay={0} />
+            <StatsCard key="deposits" number="228" suffix="m+" label="Member Deposits" delay={0.1} />
+            <StatsCard key="assets" number="275" suffix="m+" label="Assets" delay={0.2} />
+            <StatsCard key="loan-recovery" number="100" suffix="%" label="Loan Recovery Rate" delay={0.3} />
+            <StatsCard key="retention" number="95" suffix="%" label="Member Retention Rate" delay={0.4} />
+            <StatsCard key="years" number="10" suffix="+" label="Years of Service" delay={0.5} />
           </div>
         </div>
       </section>

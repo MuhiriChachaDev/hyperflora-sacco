@@ -290,10 +290,6 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-start">
                   <CheckCircle className="h-5 w-5 text-bloom mr-2 flex-shrink-0 mt-0.5" />
-                  <span>Contributes to loan eligibility (up to 3× deposits)</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircle className="h-5 w-5 text-bloom mr-2 flex-shrink-0 mt-0.5" />
                   <span>Transferable to another member upon exit</span>
                 </li>
               </ul>

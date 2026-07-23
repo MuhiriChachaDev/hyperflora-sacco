@@ -2,9 +2,37 @@ import { NextRequest, NextResponse } from 'next/server'
 import { contactFormSchema } from '@/lib/validators'
 import { prisma } from '@/lib/db'
 import { logAudit } from '@/lib/security'
+import { rateLimit, getClientIp } from '@/lib/rate-limit'
 
 export async function POST(request: NextRequest) {
   try {
+    // Get client IP for rate limiting
+    const clientIp = getClientIp(request)
+    
+    // Apply rate limiting (5 requests per minute)
+    const rateLimitResult = rateLimit(clientIp, {
+      interval: 60 * 1000, // 1 minute
+      maxRequests: 5, // 5 submissions per minute
+    })
+
+    if (!rateLimitResult.success) {
+      return NextResponse.json(
+        { 
+          error: 'Too many requests. Please try again later.',
+          retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000),
+        },
+        { 
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+            'X-RateLimit-Reset': rateLimitResult.reset.toString(),
+            'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+          },
+        }
+      )
+    }
+
     const body = await request.json()
 
     // Validate input
@@ -16,12 +44,25 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { name, email, phone, subject, message } = result.data
+    const { name, email, phone, subject, message, honeypot } = result.data
 
-    // Get IP address for audit
-    const ipAddress = request.headers.get('x-forwarded-for') || 
-                      request.headers.get('x-real-ip') || 
-                      'unknown'
+    // Honeypot check (spam protection)
+    if (honeypot) {
+      // Silently reject spam
+      await logAudit({
+        action: 'SPAM_DETECTED',
+        resource: 'ContactForm',
+        ipAddress: clientIp,
+        userAgent: request.headers.get('user-agent') || undefined,
+        metadata: { email },
+      })
+      
+      // Return success to fool bots
+      return NextResponse.json({
+        success: true,
+        message: 'Thank you for contacting us.',
+      })
+    }
 
     // Save to database
     const submission = await prisma.contactSubmission.create({
@@ -31,7 +72,7 @@ export async function POST(request: NextRequest) {
         phone: phone || null,
         subject,
         message,
-        ipAddress,
+        ipAddress: clientIp,
       },
     })
 
@@ -39,31 +80,28 @@ export async function POST(request: NextRequest) {
     await logAudit({
       action: 'CONTACT_FORM_SUBMISSION',
       resource: `ContactSubmission:${submission.id}`,
-      ipAddress,
+      ipAddress: clientIp,
       userAgent: request.headers.get('user-agent') || undefined,
       metadata: { email, subject },
     })
 
-    // TODO: Send email notification using Resend
-    // This requires RESEND_API_KEY to be configured
-    // Example:
-    // import { Resend } from 'resend'
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.emails.send({
-    //   from: 'hyperflorasacco@gmail.com',
-    //   to: 'hyperflorasacco@gmail.com',
-    //   subject: `Contact Form: ${subject}`,
-    //   html: `<p><strong>From:</strong> ${name} (${email})</p><p>${message}</p>`
-    // })
-
-    return NextResponse.json({
-      success: true,
-      message: 'Thank you for contacting us. We will get back to you soon.',
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        message: 'Thank you for contacting us. We will get back to you soon.',
+      },
+      {
+        headers: {
+          'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+          'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+          'X-RateLimit-Reset': rateLimitResult.reset.toString(),
+        },
+      }
+    )
   } catch (error) {
     console.error('Contact form error:', error)
     return NextResponse.json(
-      { error: 'Failed to submit contact form' },
+      { error: 'Failed to submit contact form. Please try again later.' },
       { status: 500 }
     )
   }

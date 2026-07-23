@@ -33,11 +33,10 @@ const supervisory = [
 const delegates = {
   'Kariki Molo': ['Mary Jeptoo', 'Evans Makendo', 'Hilda Rotich'],
   'Kariki Thika': ['Lewis Komen', 'Risper Miroro', 'Joash Nyayiemi'],
-  'Kariki Naivasha': ['Deborah Osuku'],
-  'KS Farm': ['Patrick Oluoch', 'Stephen Nderitu', 'Stephen Wanjala', 'Paul Nyamweya', 'Eglen Mutimba', 'Mercy Nyambura'],
-  'Naivasha Farm': ['Newton Muyokha Amulavu'],
-  'ST Farm': ['Moses Menge', 'Hannah Kariuki'],
-  'Carzan MR': ['Peter Mutua', 'Maureen Cherop'],
+  'Kariki Naivasha': ['Deborah Osuku', 'Newton Muyokha Amulavu', 'Geoffrey Ayili'],
+  'Carzan KS': ['Patrick Oluoch', 'Stephen Wanjala', 'Paul Nyamweya', 'Eglen Mutimba', 'Mercy Nyambura'],
+  'Carzan ST': ['Moses Menge', 'Hannah Kariuki'],
+  'Carzan MR': ['Peter Mutua', 'Maureen Cherop', 'Stephen Nderitu'],
 }
 
 function LeaderCard({ name, role, initials }: { name: string; role: string; initials: string }) {
@@ -211,25 +210,53 @@ export default function LeadershipPage() {
 
           <Accordion type="single" collapsible className="w-full space-y-4">
             {Object.entries(delegates).map(([farm, members]) => (
-              <AccordionItem 
-                key={farm} 
-                value={farm}
-                className="bg-cream rounded-lg px-6 border-0"
+              <motion.div
+                key={farm}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ 
+                  scale: 1.02,
+                  y: -5,
+                  rotateZ: 0.5,
+                  transition: { type: "spring", stiffness: 400, damping: 20 }
+                }}
               >
-                <AccordionTrigger className="text-left text-lg font-sub font-semibold text-forest hover:text-forest-light">
-                  {farm} ({members.length} {members.length === 1 ? 'Delegate' : 'Delegates'})
-                </AccordionTrigger>
-                <AccordionContent>
-                  <ul className="grid md:grid-cols-2 gap-2 mt-2">
-                    {members.map((member, index) => (
-                      <li key={index} className="flex items-center text-muted">
-                        <Award className="h-4 w-4 text-gold mr-2 flex-shrink-0" />
-                        {member}
-                      </li>
-                    ))}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
+                <AccordionItem 
+                  value={farm}
+                  className="bg-cream rounded-lg px-6 border-0 relative overflow-hidden group hover:shadow-lg transition-shadow duration-300"
+                >
+                  {/* Hover gradient effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-bloom/5 via-transparent to-bloom/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  
+                  {/* Sparkle effects */}
+                  <motion.div
+                    className="absolute top-3 right-3 w-2 h-2 bg-bloom rounded-full opacity-0 group-hover:opacity-100"
+                    initial={{ scale: 0 }}
+                    whileHover={{ scale: [0, 1, 0], transition: { repeat: Infinity, duration: 1.5 } }}
+                  />
+                  
+                  <AccordionTrigger className="text-left text-lg font-sub font-semibold text-forest hover:text-bloom transition-colors relative z-10">
+                    {farm} ({members.length} {members.length === 1 ? 'Delegate' : 'Delegates'})
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <ul className="grid md:grid-cols-2 gap-2 mt-2">
+                      {members.map((member, index) => (
+                        <motion.li 
+                          key={index} 
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                          className="flex items-center text-muted hover:text-bloom transition-colors cursor-default"
+                        >
+                          <Award className="h-4 w-4 text-bloom mr-2 flex-shrink-0" />
+                          {member}
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+              </motion.div>
             ))}
           </Accordion>
         </div>

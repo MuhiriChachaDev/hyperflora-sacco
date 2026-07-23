@@ -1,0 +1,225 @@
+================================================================================
+  HYPERFLORA SACCO - COMPLETE UPLOAD LIST FOR CPANEL
+================================================================================
+
+📦 FOLDERS TO UPLOAD (6 folders):
+================================================================================
+
+1. app/                     - All your website pages and API routes
+2. components/              - UI components (Navbar, Footer, etc.)
+3. lib/                    - Database and utility functions
+4. public/                 - Images, logo, favicon
+5. prisma/                 - Database schema and seed file
+6. .kiro/                  - Kiro configuration (if exists)
+
+
+📄 FILES TO UPLOAD (15+ files):
+================================================================================
+
+CRITICAL FILES (Must Upload):
+-----------------------------
+✅ package.json              - Lists all dependencies
+✅ package-lock.json         - Locks dependency versions
+✅ next.config.js            - Next.js configuration
+✅ tsconfig.json             - TypeScript settings
+✅ tailwind.config.ts        - Tailwind CSS configuration
+✅ postcss.config.mjs        - PostCSS configuration
+✅ server.js                 - Custom server for cPanel
+✅ .env.local                - Environment variables (UPDATE WITH PRODUCTION VALUES!)
+
+ADDITIONAL FILES:
+-----------------
+✅ next-env.d.ts            - TypeScript types
+✅ eslint.config.mjs        - Linting rules
+✅ middleware.ts            - Next.js middleware
+✅ components.json          - UI components config
+✅ .htaccess                - Apache configuration (goes to public_html root)
+
+OPTIONAL FILES:
+---------------
+✅ README.md                - Documentation
+✅ DEPLOYMENT_GUIDE.md      - Deployment instructions
+✅ QUICK_START.md           - Quick setup guide
+✅ .gitignore               - Git ignore rules
+
+
+❌ FOLDERS TO SKIP (DO NOT UPLOAD):
+================================================================================
+
+❌ node_modules/            - Too large (500MB+), will install on server
+❌ .next/                   - Build output, will generate on server
+❌ .git/                    - Git repository, not needed
+❌ .vscode/                 - VS Code settings, not needed
+
+
+🎯 QUICK UPLOAD METHODS:
+================================================================================
+
+METHOD 1: ZIP FILE (FASTEST - RECOMMENDED)
+-------------------------------------------
+1. Run: create-deployment-zip.bat
+   OR
+   Manually create ZIP of entire project EXCLUDING:
+   - node_modules/
+   - .next/
+   - .git/
+   - .vscode/
+
+2. Upload ZIP to cPanel File Manager (public_html)
+3. Extract the ZIP file
+4. Done! Continue with setup
+
+
+METHOD 2: FTP (FAST)
+--------------------
+1. Download FileZilla (free FTP client)
+2. Connect to your hosting:
+   Host: ftp.yourdomain.com
+   Username: [your cPanel username]
+   Password: [your cPanel password]
+   Port: 21
+
+3. Navigate to public_html/
+4. Create folder: hyperflora-sacco
+5. Drag and drop entire project
+   (FileZilla will skip node_modules if you don't select it)
+
+
+METHOD 3: FILE MANAGER (SLOWER)
+--------------------------------
+1. Login to cPanel → File Manager
+2. Go to public_html/
+3. Create folder: hyperflora-sacco
+4. Upload folders one by one:
+   - app/
+   - components/
+   - lib/
+   - public/
+   - prisma/
+
+5. Upload all root files listed above
+
+
+📝 BEFORE UPLOADING - UPDATE .env.local:
+================================================================================
+
+Open .env.local and change these values:
+
+DATABASE_URL="mysql://your_cpanel_db_user:your_password@localhost:3306/your_database"
+NODE_ENV="production"
+NEXT_PUBLIC_SITE_URL="https://yourdomain.com"
+NEXT_PUBLIC_SACCO_PHONE="+254757701852"
+NEXT_PUBLIC_SACCO_EMAIL="hyperflorasacco@gmail.com"
+NEXT_PUBLIC_SASRA_REG="CS/NO 12760"
+
+
+✅ UPLOAD CHECKLIST:
+================================================================================
+
+PRE-UPLOAD:
+□ Updated .env.local with production values
+□ Verified server.js exists
+□ Created deployment ZIP or ready to FTP
+
+UPLOAD:
+□ Uploaded all folders (app, components, lib, public, prisma)
+□ Uploaded all root files (package.json, server.js, configs)
+□ Uploaded .htaccess to public_html root (NOT in hyperflora-sacco folder)
+□ Verified .env.local uploaded with correct values
+
+POST-UPLOAD:
+□ Created MySQL database in cPanel
+□ Setup Node.js App in cPanel
+□ Installed dependencies (npm install)
+□ Generated Prisma client (npx prisma generate)
+□ Pushed database schema (npx prisma db push)
+□ Seeded database (npx prisma db seed)
+□ Started application
+□ Tested website
+
+
+🚀 AFTER UPLOAD - NEXT STEPS:
+================================================================================
+
+1. CREATE DATABASE:
+   - cPanel → MySQL Databases
+   - Create database: hyperflora_sacco
+   - Create user with strong password
+   - Add user to database (ALL PRIVILEGES)
+
+2. SETUP NODE.JS APP:
+   - cPanel → Setup Node.js App
+   - Create Application:
+     * Node.js Version: 18.x
+     * App Mode: Production
+     * App Root: hyperflora-sacco
+     * App URL: yourdomain.com
+     * Startup File: server.js
+
+3. INSTALL DEPENDENCIES:
+   - Click "Run NPM Install"
+   - Wait 2-5 minutes
+
+4. SETUP DATABASE:
+   Open Terminal in cPanel:
+   cd ~/hyperflora-sacco
+   npx prisma generate
+   npx prisma db push
+   npx prisma db seed
+
+5. START APP:
+   - Click "Start Application"
+   - Wait for status: "Running"
+
+6. VISIT YOUR WEBSITE!
+   https://yourdomain.com
+
+
+📊 ESTIMATED SIZES:
+================================================================================
+
+Total Upload Size:      ~5-10 MB (without node_modules)
+Upload Time (Fast):     2-5 minutes
+Upload Time (Slow):     5-15 minutes
+Setup Time:             10-15 minutes
+Total Time to Live:     15-30 minutes
+
+
+🆘 COMMON ISSUES:
+================================================================================
+
+ISSUE: "Upload timeout" or "Connection failed"
+FIX: Use FTP instead of File Manager, or upload in smaller batches
+
+ISSUE: "Application failed to start"
+FIX: Check Node.js version is 18+, verify server.js exists
+
+ISSUE: "Cannot connect to database"
+FIX: Double-check DATABASE_URL in .env.local matches cPanel database
+
+ISSUE: "404 Not Found"
+FIX: Verify Application URL in Node.js App matches your domain
+
+
+📞 NEED HELP?
+================================================================================
+
+1. Read: QUICK_START.md (simple 10-step guide)
+2. Read: DEPLOYMENT_GUIDE.md (detailed instructions)
+3. Read: UPLOAD_CHECKLIST.md (complete file list)
+4. Contact your hosting support for cPanel-specific help
+
+
+🎉 SUCCESS!
+================================================================================
+
+Once uploaded and setup:
+✅ Your website will be live at https://yourdomain.com
+✅ All pages will work (home, about, services, news, contact)
+✅ Database will have news articles and content
+✅ SSL certificate will secure your site (setup via cPanel)
+
+
+CONGRATULATIONS! YOU'RE READY TO DEPLOY! 🚀
+
+================================================================================
